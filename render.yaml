@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: alamin-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    # ⚠️ জরুরি: অর্ডার/পেমেন্ট রিস্টার্টেও রাখতে paid plan নিয়ে নিচের disk অংশ চালু করুন এবং DB_PATH=/data/bot.db দিন।
+    # free plan-এ ডিস্ক নেই; রিস্টার্ট/ডিপ্লয়ে bot.db মুছে যায়।
+    # Persistent disk চালু না করলে ৯০ দিনের local backup স্থায়ী হবে না।
+    # disk:
+    #   name: botdata
+    #   mountPath: /data
+    #   sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: CHANNEL_ID
+        value: "@alamineditz123"
+      - key: PRESET_PASSWORD_KEY
+        sync: false
+      - key: BKASH_NUMBER
+        value: "01752734229"
+      - key: NAGAD_NUMBER
+        value: "01752734229"
+      - key: ADMIN_WHATSAPP
+        value: "01752734229"
+      - key: GROUP_ID
+        sync: false
+      - key: ALLOWED_DOMAINS
+        value: youtube.com,youtu.be,t.me
+      - key: BACKUP_DIR
+        value: /data/backups
+      - key: DB_PATH
+        value: /data/bot.db
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_PREFIX
+        value: max-preset-bot/
+      - key: CLOUD_BACKUP_HOUR
+        value: "3"

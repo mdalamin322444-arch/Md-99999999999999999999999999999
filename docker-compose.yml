@@ -1,0 +1,13 @@
+# নিজের সার্ভার/VPS-এ চালাতে: docker compose up -d --build
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "10000:10000"
+    environment:
+      DB_PATH: /app/storage/bot.db
+      BACKUP_DIR: /app/storage/backups
+    volumes:
+      - ./storage:/app/storage

@@ -1,0 +1,3 @@
+# ঐচ্ছিক: /monitor-এ আরও সঠিক CPU% দেখাতে। না থাকলেও বট চলে (load/proc দিয়ে fallback)।
+# Android Termux-এ build সমস্যা হতে পারে; তখন বাদ দিন।
+psutil>=5.9

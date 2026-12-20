@@ -1,0 +1,60 @@
+MAX PRESET BOT V20 — সহজ সেটআপ (শুধু ৩টি তথ্য)
+================================================
+
+এই বট চালু করতে .env-এ শুধু নিচের ৩টি তথ্য আবশ্যক:
+
+1) BOT_TOKEN      — Telegram-এর @BotFather থেকে /newbot করে পাওয়া token
+2) ADMIN_ID       — আপনার নিজের Telegram numeric user ID
+3) GEMINI_API_KEY — https://aistudio.google.com/ থেকে পাওয়া Gemini API key
+
+সহজ পদ্ধতি:
+- Windows: start.bat চালান।
+- Linux / Debian / Android Termux: bash start.sh চালান।
+- প্রথমবার .env না থাকলে Setup Wizard নিরাপদে এই ৩টি তথ্য চাইবে।
+- Token ও API key স্ক্রিনে টাইপ করার সময় দেখা যাবে না।
+- এরপর dependency install, configuration check এবং bot start হবে।
+
+ম্যানুয়াল পদ্ধতি:
+1. .env.example কপি করে .env নাম দিন।
+2. শুধু BOT_TOKEN, ADMIN_ID, GEMINI_API_KEY পূরণ করুন।
+3. python check_env.py
+4. python main.py
+
+বট চালু হলে Telegram-এ আপনার বটের ব্যক্তিগত চ্যাটে /start এবং /panel দিন।
+Owner হিসেবে ADMIN_ID-তে দেওয়া Telegram account-ই পূর্ণ Owner access পাবে।
+
+অন্যান্য সেটিংস:
+- Group/Channel যোগ, AI model/instruction, schedule, broadcast, CRM, preset,
+  payment workflow ইত্যাদি বটের /panel ও /settings মেনু থেকে কনফিগার করুন।
+- Groq ও OpenAI ঐচ্ছিক; Gemini key দিয়েই প্রাথমিক AI চালু হবে। চাইলে পরে
+  Owner Panel → /settings → AI থেকে অন্য provider key যোগ করতে পারবেন।
+- Group/Channel-এ কাজ করাতে বটকে সংশ্লিষ্ট chat-এ যোগ করুন এবং প্রয়োজনীয়
+  admin permission দিন। Channel-এ পোস্টের জন্য Post Messages permission লাগবে।
+- bKash/Nagad-এর বর্তমান workflow manual Send Money + Transaction ID যাচাই;
+  merchant API credentials ছাড়া real-time gateway settlement নয়।
+
+ডাটাবেস ও নিরাপত্তা:
+- ডাটাবেস ডিফল্টে bot.db ফাইলে থাকে। Production-এ persistent storage ব্যবহার করুন।
+- bot.db, .env এবং backups নিয়মিত নিরাপদ স্থানে কপি রাখুন।
+- .env কাউকে পাঠাবেন না; ZIP-এ বাস্তব token/key রাখবেন না।
+- .env.example-এ কোনো secret নেই।
+
+Termux:
+  pkg update && pkg install python -y
+  bash start.sh
+
+Debian/Ubuntu:
+  sudo apt update && sudo apt install python3 python3-venv python3-pip -y
+  bash start.sh
+
+Windows:
+  start.bat
+
+বিস্তারিত ফিচার/কমান্ড: DOCS_ALL_BN.md
+V20 বাস্তবায়ন-সীমাবদ্ধতা ও live-test শর্ত: V20_REQUIREMENTS_STATUS_BN.md
+
+V20.1 যোগ: INSTALLATION_GUIDE_BN.md · DATABASE_SETUP_GUIDE_BN.md · BACKUP_RESTORE_GUIDE_BN.md
+          TEST_REPORT_BN.md · ERROR_FIX_REPORT_BN.md · FINAL_REPORT_BN.md
+অতিরিক্ত ঐচ্ছিক সেটিংসের পূর্ণ তালিকা: .env.advanced.example (V19 থেকে সংরক্ষিত)
+নতুন কমান্ড: /monitor /errors /dbcheck /sales_report /preset_sales /notify_update /regen /testmode /update_check
+V20.2 অডিট সংশোধন: DOCS_ALL_BN.md · নতুন কমান্ড: /target_schedule_delete
